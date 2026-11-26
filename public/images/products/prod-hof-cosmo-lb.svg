@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="rg-prod-hof-cosmo-lb" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#27272a" />
+      <stop offset="100%" stop-color="#18181b" />
+    </radialGradient>
+    <filter id="glow-prod-hof-cosmo-lb" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Studio Stage Background -->
+  <rect width="800" height="600" rx="28" fill="url(#rg-prod-hof-cosmo-lb)" />
+  <!-- Studio Stage Ambient Spotlight -->
+  <circle cx="400" cy="240" r="170" fill="#d97706" opacity="0.16" filter="url(#glow-prod-hof-cosmo-lb)" />
+
+  <!-- Ground Shadow / Reflection Ellipse -->
+  <ellipse cx="400" cy="385" rx="180" ry="24" fill="#000000" opacity="0.4" />
+
+  <!-- Stylized Product Silhouette Stage -->
+  <g transform="translate(400, 240)">
+    
+        <!-- Ergonomic High Back Mesh Chair -->
+        <path d="M-45,-120 C-45,-140 45,-140 45,-120 L40,-15 C40,10 -40,10 -40,-15 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="3" />
+        <!-- Headrest -->
+        <rect x="-35" y="-145" width="70" height="24" rx="10" fill="#334155" stroke="#64748b" stroke-width="2" />
+        <!-- Seat Cushion -->
+        <rect x="-55" y="10" width="110" height="30" rx="8" fill="#334155" stroke="#475569" stroke-width="3" />
+        <!-- Armrests -->
+        <path d="M-65,-40 L-65,0 L-55,10" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round" />
+        <path d="M65,-40 L65,0 L55,10" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round" />
+        <!-- Gas Lift & 5-Star Wheel Base -->
+        <rect x="-6" y="40" width="12" height="40" fill="#64748b" />
+        <line x1="-55" y1="85" x2="55" y2="85" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+        <circle cx="-55" cy="95" r="7" fill="#0f172a" stroke="#cbd5e1" stroke-width="2" />
+        <circle cx="55" cy="95" r="7" fill="#0f172a" stroke="#cbd5e1" stroke-width="2" />
+      
+  </g>
+
+  <!-- Typography & Showroom Verification Footer -->
+  <g transform="translate(400, 475)" text-anchor="middle">
+    <!-- Brand Pill -->
+    <rect x="-90" y="-38" width="180" height="26" rx="13" fill="#0f172a" stroke="#d97706" stroke-width="1.5" opacity="0.9" />
+    <text x="0" y="-21" fill="#d97706" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="2.5">HOF</text>
+
+    <!-- Product Title -->
+    <text x="0" y="24" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">HOF Cosmo Ergonomic Low-Back Conference Room Cha</text>
+    
+    <!-- Model / Category Badge -->
+    <text x="0" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">HOF-COSMO-LB • Certified Showroom Stock</text>
+
+    <!-- Nagda Official Authenticity -->
+    <text x="0" y="80" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="1">✓ SUHAG ELECTRONICS &amp; FURNITURE NAGDA</text>
+  </g>
+</svg>

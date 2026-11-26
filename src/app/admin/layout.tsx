@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdminAuthGuard from "@/components/admin/AdminAuthGuard";
 
 export const metadata: Metadata = {
   title: "Admin Console | SUHAG Electronics & Furniture",
@@ -16,7 +17,7 @@ export default function AdminLayout({
 }) {
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900 font-sans">
-      {children}
+      <AdminAuthGuard>{children}</AdminAuthGuard>
     </div>
   );
 }

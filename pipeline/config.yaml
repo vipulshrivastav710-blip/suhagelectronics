@@ -1,0 +1,50 @@
+# SUHAG Product Intelligence Pipeline Configuration
+# Philosophy: Source-Agnostic, Polite, High-Integrity Ingestion
+
+general:
+  app_name: "SUHAG Product Intelligence Engine"
+  version: "1.0.0"
+  suhag_api_endpoint: "http://localhost:3001/api/intelligence"
+  environment: "development"
+
+scraping:
+  user_agent: "SUHAG-CatalogBot/1.0 (+https://suhagelectronics.com/bot; retail-intelligence)"
+  download_delay: 2.0 # Polite scraping delay in seconds
+  concurrent_requests_per_domain: 2
+  max_retries: 3
+  respect_robots_txt: true
+  use_playwright_for_dynamic_js: true
+
+sources:
+  - id: "src-samsung-dist"
+    name: "Samsung India Authorized Distributor"
+    department: "electronics"
+    strategy: "json_ld"
+    base_url: "https://www.samsung.com/in/"
+    rate_limit_per_minute: 30
+
+  - id: "src-sony-dist"
+    name: "Sony India Wholesale"
+    department: "electronics"
+    strategy: "json_ld"
+    base_url: "https://www.sony.co.in/"
+    rate_limit_per_minute: 30
+
+  - id: "src-pepperfry-b2b"
+    name: "Pepperfry Merchant Catalog"
+    department: "furniture"
+    strategy: "beautifulsoup"
+    base_url: "https://www.pepperfry.com/"
+    rate_limit_per_minute: 20
+
+  - id: "src-nagda-workshop"
+    name: "SUHAG Nagda In-House Workshop"
+    department: "furniture"
+    strategy: "csv_feed"
+    local_path: "./data/nagda_inventory.csv"
+
+normalization:
+  model_matching_strict: true # NEVER merge on title similarity without model or spec match
+  default_markup_percent: 10.0 # Standard retail markup over lowest wholesale price
+  currency: "INR"
+  min_image_resolution: [600, 600]

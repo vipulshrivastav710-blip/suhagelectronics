@@ -9,6 +9,7 @@ interface ProductImageGalleryProps {
   productName: string;
   badge?: string;
   discountPercentage?: number;
+  productId?: string;
 }
 
 export function ProductImageGallery({
@@ -16,10 +17,19 @@ export function ProductImageGallery({
   productName,
   badge,
   discountPercentage,
+  productId,
 }: ProductImageGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
-  const activeImage = images[selectedIndex] || images[0];
+  const getImageSrc = (img: string) => {
+    if (failedImages[img] && productId) {
+      return `/images/products/${productId}.svg`;
+    }
+    return img;
+  };
+
+  const activeImage = getImageSrc(images[selectedIndex] || images[0] || (productId ? `/images/products/${productId}.svg` : ""));
 
   return (
     <div className="flex flex-col-reverse md:flex-row gap-4">
@@ -38,11 +48,14 @@ export function ProductImageGallery({
               }`}
             >
               <Image
-                src={img}
+                src={getImageSrc(img)}
                 alt={`${productName} thumbnail ${idx + 1}`}
                 fill
                 sizes="80px"
                 className="object-contain p-1"
+                onError={() => {
+                  setFailedImages(prev => ({ ...prev, [img]: true }));
+                }}
               />
             </button>
           ))}
@@ -58,6 +71,12 @@ export function ProductImageGallery({
           priority
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-contain object-center transition-all duration-300 p-2"
+          onError={() => {
+            const currentImg = images[selectedIndex] || images[0];
+            if (currentImg) {
+              setFailedImages(prev => ({ ...prev, [currentImg]: true }));
+            }
+          }}
         />
 
         {/* Minimal Badges Overlay */}

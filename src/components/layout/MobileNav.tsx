@@ -17,6 +17,7 @@ import { CATEGORIES } from "@/data/categories";
 import { STORE_CONFIG, generateWhatsAppLink } from "@/lib/utils";
 import { CategoryIcon } from "@/components/common/CategoryIcon";
 import { BrandLogo } from "@/components/common/BrandLogo";
+import { ThemeToggle } from "@/components/common/ThemeToggle";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -45,17 +46,20 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
       />
 
       {/* Drawer (Apple-style Slide Drawer) */}
-      <div className="relative w-full max-w-[320px] bg-white h-full shadow-2xl flex flex-col z-10 overflow-y-auto animate-in slide-in-from-left duration-200">
-        {/* Header with clean brand logo */}
+      <div className="relative w-full max-w-[320px] bg-white dark:bg-[#0c0f17] text-neutral-900 dark:text-white h-full shadow-2xl flex flex-col z-10 overflow-y-auto animate-in slide-in-from-left duration-200">
+        {/* Header with clean brand logo and theme switch */}
         <div className="p-4 bg-neutral-900 text-white flex items-center justify-between border-b border-neutral-800">
           <BrandLogo variant="dark" />
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-full bg-neutral-800 text-neutral-300 hover:text-white"
-            aria-label="Close menu"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle variant="icon" />
+            <button
+              onClick={onClose}
+              className="p-1.5 rounded-full bg-neutral-800 text-neutral-300 hover:text-white"
+              aria-label="Close menu"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Action Shortcuts (Clean Touch Targets) */}

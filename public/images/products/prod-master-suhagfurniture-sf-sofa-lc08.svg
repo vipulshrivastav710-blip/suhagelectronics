@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="rg-prod-master-suhagfurniture-sf-sofa-lc08" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#2e1065" />
+      <stop offset="100%" stop-color="#150630" />
+    </radialGradient>
+    <filter id="glow-prod-master-suhagfurniture-sf-sofa-lc08" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Studio Stage Background -->
+  <rect width="800" height="600" rx="28" fill="url(#rg-prod-master-suhagfurniture-sf-sofa-lc08)" />
+  <!-- Studio Stage Ambient Spotlight -->
+  <circle cx="400" cy="240" r="170" fill="#fbbf24" opacity="0.16" filter="url(#glow-prod-master-suhagfurniture-sf-sofa-lc08)" />
+
+  <!-- Ground Shadow / Reflection Ellipse -->
+  <ellipse cx="400" cy="385" rx="180" ry="24" fill="#000000" opacity="0.4" />
+
+  <!-- Stylized Product Silhouette Stage -->
+  <g transform="translate(400, 240)">
+    
+        <!-- Sofa Backrest -->
+        <rect x="-140" y="-70" width="280" height="90" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="3" />
+        <!-- Tufted Details -->
+        <circle cx="-80" cy="-35" r="4" fill="#94a3b8" />
+        <circle cx="0" cy="-35" r="4" fill="#94a3b8" />
+        <circle cx="80" cy="-35" r="4" fill="#94a3b8" />
+        <!-- Seat Cushions -->
+        <rect x="-125" y="10" width="80" height="55" rx="8" fill="#334155" stroke="#475569" stroke-width="2" />
+        <rect x="-40" y="10" width="80" height="55" rx="8" fill="#334155" stroke="#475569" stroke-width="2" />
+        <rect x="45" y="10" width="80" height="55" rx="8" fill="#334155" stroke="#475569" stroke-width="2" />
+        <!-- Armrests -->
+        <rect x="-155" y="-20" width="32" height="85" rx="12" fill="#475569" />
+        <rect x="123" y="-20" width="32" height="85" rx="12" fill="#475569" />
+        <!-- Legs -->
+        <line x1="-135" y1="65" x2="-145" y2="90" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+        <line x1="135" y1="65" x2="145" y2="90" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+      
+  </g>
+
+  <!-- Typography & Showroom Verification Footer -->
+  <g transform="translate(400, 475)" text-anchor="middle">
+    <!-- Brand Pill -->
+    <rect x="-90" y="-38" width="180" height="26" rx="13" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5" opacity="0.9" />
+    <text x="0" y="-21" fill="#fbbf24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="2.5">SUHAG FURNITURE</text>
+
+    <!-- Product Title -->
+    <text x="0" y="24" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">Suhag Modern L-Shape Corner Lounge Sofa with Cen</text>
+    
+    <!-- Model / Category Badge -->
+    <text x="0" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">SF-SOFA-LC08 • Certified Showroom Stock</text>
+
+    <!-- Nagda Official Authenticity -->
+    <text x="0" y="80" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="1">✓ SUHAG ELECTRONICS &amp; FURNITURE NAGDA</text>
+  </g>
+</svg>

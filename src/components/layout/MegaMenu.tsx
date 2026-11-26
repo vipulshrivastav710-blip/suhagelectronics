@@ -22,7 +22,7 @@ export function MegaMenu() {
   ).slice(0, 6);
 
   return (
-    <nav className="relative z-30 bg-white/70 backdrop-blur-md border-t border-neutral-200/60">
+    <nav className="relative z-30 bg-white/70 dark:bg-[#0c0f17]/80 backdrop-blur-md border-t border-neutral-200/60 dark:border-neutral-800/80 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-11">
           {/* Main Department Dropdowns */}
@@ -37,8 +37,8 @@ export function MegaMenu() {
                 href="/electronics"
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all ${
                   activeDepartment === "electronics"
-                    ? "text-black bg-neutral-100"
-                    : "text-neutral-700 hover:text-black hover:bg-neutral-50"
+                    ? "text-black dark:text-white bg-neutral-100 dark:bg-neutral-800"
+                    : "text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800"
                 }`}
               >
                 <span>ELECTRONICS</span>
@@ -47,11 +47,11 @@ export function MegaMenu() {
 
               {/* Electronics Mega Dropdown */}
               {activeDepartment === "electronics" && (
-                <div className="absolute top-full left-0 w-[840px] bg-white rounded-2xl mega-shadow border border-neutral-200/80 p-6 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                <div className="absolute top-full left-0 w-[840px] bg-white dark:bg-[#121622] rounded-2xl mega-shadow border border-neutral-200/80 dark:border-neutral-800 p-6 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
                   <div className="grid grid-cols-12 gap-6">
                     {/* Categories Grid (8 cols) */}
                     <div className="col-span-8">
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-100">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-100 dark:border-neutral-800">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
                           Electronics Department
                         </span>
@@ -144,8 +144,8 @@ export function MegaMenu() {
                 href="/furniture"
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all ${
                   activeDepartment === "furniture"
-                    ? "text-black bg-neutral-100"
-                    : "text-neutral-700 hover:text-black hover:bg-neutral-50"
+                    ? "text-black dark:text-white bg-neutral-100 dark:bg-neutral-800"
+                    : "text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800"
                 }`}
               >
                 <span>FURNITURE</span>
@@ -154,11 +154,11 @@ export function MegaMenu() {
 
               {/* Furniture Mega Dropdown */}
               {activeDepartment === "furniture" && (
-                <div className="absolute top-full left-0 w-[840px] bg-white rounded-2xl mega-shadow border border-neutral-200/80 p-6 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                <div className="absolute top-full left-0 w-[840px] bg-white dark:bg-[#121622] rounded-2xl mega-shadow border border-neutral-200/80 dark:border-neutral-800 p-6 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
                   <div className="grid grid-cols-12 gap-6">
                     {/* Categories Grid (8 cols) */}
                     <div className="col-span-8">
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-100">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-100 dark:border-neutral-800">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
                           Furniture Collections
                         </span>
@@ -247,28 +247,28 @@ export function MegaMenu() {
             </div>
 
             {/* Quick Links */}
-            <div className="hidden lg:flex items-center space-x-1 pl-3 border-l border-neutral-200/60">
+            <div className="hidden lg:flex items-center space-x-1 pl-3 border-l border-neutral-200/60 dark:border-neutral-800">
               <Link
                 href="/furniture?room=living-room"
-                className="text-xs text-neutral-600 hover:text-black px-2.5 py-1 rounded-full hover:bg-neutral-100 transition-colors"
+                className="text-xs text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white px-2.5 py-1 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               >
                 Living Room
               </Link>
               <Link
                 href="/furniture?room=bedroom"
-                className="text-xs text-neutral-600 hover:text-black px-2.5 py-1 rounded-full hover:bg-neutral-100 transition-colors"
+                className="text-xs text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white px-2.5 py-1 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               >
                 Bedroom
               </Link>
               <Link
                 href="/electronics?category=televisions"
-                className="text-xs text-neutral-600 hover:text-black px-2.5 py-1 rounded-full hover:bg-neutral-100 transition-colors"
+                className="text-xs text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white px-2.5 py-1 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               >
                 Smart TVs
               </Link>
               <Link
                 href="/electronics?category=air-conditioners"
-                className="text-xs text-neutral-600 hover:text-black px-2.5 py-1 rounded-full hover:bg-neutral-100 transition-colors"
+                className="text-xs text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white px-2.5 py-1 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               >
                 Air Conditioners
               </Link>
@@ -276,16 +276,16 @@ export function MegaMenu() {
           </div>
 
           {/* Right Links: About, Showroom */}
-          <div className="hidden md:flex items-center space-x-4 text-xs font-medium text-neutral-600">
-            <Link href="/about" className="hover:text-black transition-colors">
+          <div className="hidden md:flex items-center space-x-4 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+            <Link href="/about" className="hover:text-black dark:hover:text-white transition-colors">
               About SUHAG
             </Link>
-            <span className="text-neutral-300">•</span>
-            <Link href="/contact" className="hover:text-black transition-colors">
+            <span className="text-neutral-300 dark:text-neutral-700">•</span>
+            <Link href="/contact" className="hover:text-black dark:hover:text-white transition-colors">
               Nagda Showrooms
             </Link>
-            <span className="text-neutral-300">•</span>
-            <span className="text-emerald-700 font-medium flex items-center gap-1">
+            <span className="text-neutral-300 dark:text-neutral-700">•</span>
+            <span className="text-emerald-700 dark:text-emerald-400 font-medium flex items-center gap-1">
               <Shield className="w-3.5 h-3.5" /> Authorized Dealer
             </span>
           </div>

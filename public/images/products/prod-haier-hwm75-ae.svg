@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="rg-prod-haier-hwm75-ae" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#030712" />
+    </radialGradient>
+    <filter id="glow-prod-haier-hwm75-ae" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Studio Stage Background -->
+  <rect width="800" height="600" rx="28" fill="url(#rg-prod-haier-hwm75-ae)" />
+  <!-- Studio Stage Ambient Spotlight -->
+  <circle cx="400" cy="240" r="170" fill="#06b6d4" opacity="0.16" filter="url(#glow-prod-haier-hwm75-ae)" />
+
+  <!-- Ground Shadow / Reflection Ellipse -->
+  <ellipse cx="400" cy="385" rx="180" ry="24" fill="#000000" opacity="0.4" />
+
+  <!-- Stylized Product Silhouette Stage -->
+  <g transform="translate(400, 240)">
+    
+        <!-- Washing Machine Outer Body -->
+        <rect x="-95" y="-115" width="190" height="230" rx="20" fill="#1e293b" stroke="#64748b" stroke-width="4" />
+        <!-- Top Control Panel & Dial -->
+        <rect x="-85" y="-105" width="170" height="40" rx="8" fill="#0f172a" />
+        <circle cx="-50" cy="-85" r="12" fill="#64748b" stroke="#94a3b8" stroke-width="2" />
+        <rect x="10" y="-92" width="60" height="15" rx="3" fill="#1e293b" />
+        <text x="40" y="-81" fill="#10b981" font-size="9" font-family="monospace" text-anchor="middle">1400 RPM</text>
+        <!-- Front Load Glass Drum -->
+        <circle cx="0" cy="20" r="68" fill="#0f172a" stroke="#94a3b8" stroke-width="6" />
+        <circle cx="0" cy="20" r="54" fill="#38bdf8" opacity="0.3" stroke="#64748b" stroke-width="3" />
+        <circle cx="0" cy="20" r="32" fill="#0284c7" opacity="0.5" />
+        <path d="M-20,20 Q0,-5 20,20 Q0,45 -20,20 Z" fill="#ffffff" opacity="0.4" />
+      
+  </g>
+
+  <!-- Typography & Showroom Verification Footer -->
+  <g transform="translate(400, 475)" text-anchor="middle">
+    <!-- Brand Pill -->
+    <rect x="-90" y="-38" width="180" height="26" rx="13" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5" opacity="0.9" />
+    <text x="0" y="-21" fill="#06b6d4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="2.5">HAIER</text>
+
+    <!-- Product Title -->
+    <text x="0" y="24" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">Haier 7.5 kg 5-Star Fully Automatic Top Load Was</text>
+    
+    <!-- Model / Category Badge -->
+    <text x="0" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">HWM75-AE • Certified Showroom Stock</text>
+
+    <!-- Nagda Official Authenticity -->
+    <text x="0" y="80" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="1">✓ SUHAG ELECTRONICS &amp; FURNITURE NAGDA</text>
+  </g>
+</svg>

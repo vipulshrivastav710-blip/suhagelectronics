@@ -50,11 +50,11 @@ export function BrandLogo({
 
         {/* Subtitles: ELECTRONICS & FURNITURE • NAGDA */}
         <div className="flex items-center gap-1 text-[8.5px] sm:text-[9px] font-bold uppercase tracking-widest mt-0.5">
-          <span className={isDark ? "text-neutral-300" : "text-neutral-700"}>
+          <span className={isDark ? "text-neutral-300" : "text-neutral-700 dark:text-neutral-300"}>
             ELECTRONICS
           </span>
-          <span className={isDark ? "text-neutral-600" : "text-neutral-400"}>•</span>
-          <span className={isDark ? "text-neutral-300" : "text-neutral-700"}>
+          <span className={isDark ? "text-neutral-600" : "text-neutral-400 dark:text-neutral-500"}>•</span>
+          <span className={isDark ? "text-neutral-300" : "text-neutral-700 dark:text-neutral-300"}>
             FURNITURE
           </span>
         </div>

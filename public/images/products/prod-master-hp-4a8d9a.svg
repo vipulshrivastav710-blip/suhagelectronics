@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="rg-prod-master-hp-4a8d9a" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+    <filter id="glow-prod-master-hp-4a8d9a" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Studio Stage Background -->
+  <rect width="800" height="600" rx="28" fill="url(#rg-prod-master-hp-4a8d9a)" />
+  <!-- Studio Stage Ambient Spotlight -->
+  <circle cx="400" cy="240" r="170" fill="#0284c7" opacity="0.16" filter="url(#glow-prod-master-hp-4a8d9a)" />
+
+  <!-- Ground Shadow / Reflection Ellipse -->
+  <ellipse cx="400" cy="385" rx="180" ry="24" fill="#000000" opacity="0.4" />
+
+  <!-- Stylized Product Silhouette Stage -->
+  <g transform="translate(400, 240)">
+    
+        <!-- Printer Body -->
+        <rect x="-120" y="-55" width="240" height="145" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="4" />
+        <!-- Top Paper Feed -->
+        <rect x="-75" y="-105" width="150" height="55" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+        <!-- Output Paper Tray -->
+        <rect x="-85" y="45" width="170" height="25" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+        <!-- Control Panel & Status Lights -->
+        <circle cx="80" cy="-25" r="6" fill="#10b981" />
+        <circle cx="95" cy="-25" r="6" fill="#38bdf8" />
+        <rect x="40" y="-35" width="30" height="20" rx="3" fill="#0f172a" />
+      
+  </g>
+
+  <!-- Typography & Showroom Verification Footer -->
+  <g transform="translate(400, 475)" text-anchor="middle">
+    <!-- Brand Pill -->
+    <rect x="-90" y="-38" width="180" height="26" rx="13" fill="#0f172a" stroke="#0284c7" stroke-width="1.5" opacity="0.9" />
+    <text x="0" y="-21" fill="#0284c7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="2.5">HP</text>
+
+    <!-- Product Title -->
+    <text x="0" y="24" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">HP Smart Tank 589 All-in-One Wi-Fi Color Ink Tan</text>
+    
+    <!-- Model / Category Badge -->
+    <text x="0" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">4A8D9A • Certified Showroom Stock</text>
+
+    <!-- Nagda Official Authenticity -->
+    <text x="0" y="80" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="1">✓ SUHAG ELECTRONICS &amp; FURNITURE NAGDA</text>
+  </g>
+</svg>

@@ -273,6 +273,34 @@ export function Footer() {
             <Link href="/custom-furniture" className="hover:text-slate-200">Custom Furniture</Link>
           </div>
         </div>
+
+        {/* Creator Attribution */}
+        <div className="mt-6 pt-4 border-t border-neutral-900/90 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-400 gap-2.5">
+          <div className="flex items-center gap-1.5">
+            <span className="text-neutral-500">Platform Development &amp; Architecture:</span>
+            <span className="font-semibold text-neutral-200">Created by Vipul Shrivastav</span>
+          </div>
+
+          <div className="flex items-center gap-4 text-neutral-300">
+            <a
+              href="tel:+917067529924"
+              className="hover:text-emerald-400 transition-colors flex items-center gap-1.5 font-mono text-[11px]"
+            >
+              <Phone className="w-3 h-3 text-emerald-400" />
+              <span>+91 70675 29924</span>
+            </a>
+
+            <span className="text-neutral-700">&bull;</span>
+
+            <a
+              href="mailto:vipulshrivasatav07@gmail.com"
+              className="hover:text-blue-400 transition-colors flex items-center gap-1.5 font-mono text-[11px]"
+            >
+              <Mail className="w-3 h-3 text-blue-400" />
+              <span>vipulshrivasatav07@gmail.com</span>
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   );
