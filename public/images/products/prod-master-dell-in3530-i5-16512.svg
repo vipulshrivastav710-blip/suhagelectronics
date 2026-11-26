@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="rg-prod-master-dell-in3530-i5-16512" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#2e1065" />
+      <stop offset="100%" stop-color="#150630" />
+    </radialGradient>
+    <filter id="glow-prod-master-dell-in3530-i5-16512" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Studio Stage Background -->
+  <rect width="800" height="600" rx="28" fill="url(#rg-prod-master-dell-in3530-i5-16512)" />
+  <!-- Studio Stage Ambient Spotlight -->
+  <circle cx="400" cy="240" r="170" fill="#fbbf24" opacity="0.16" filter="url(#glow-prod-master-dell-in3530-i5-16512)" />
+
+  <!-- Ground Shadow / Reflection Ellipse -->
+  <ellipse cx="400" cy="385" rx="180" ry="24" fill="#000000" opacity="0.4" />
+
+  <!-- Stylized Product Silhouette Stage -->
+  <g transform="translate(400, 240)">
+    
+        <!-- Laptop Open Display -->
+        <rect x="-140" y="-105" width="280" height="175" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="4" />
+        <rect x="-130" y="-95" width="260" height="155" rx="6" fill="#1e293b" />
+        <!-- Display Wallpaper -->
+        <circle cx="0" cy="-20" r="45" fill="#8b5cf6" opacity="0.3" />
+        <!-- Laptop Base / Keyboard -->
+        <polygon points="-165,85 165,85 145,115 -145,115" fill="#334155" stroke="#475569" stroke-width="2" />
+        <rect x="-50" y="92" width="100" height="15" rx="3" fill="#1e293b" />
+      
+  </g>
+
+  <!-- Typography & Showroom Verification Footer -->
+  <g transform="translate(400, 475)" text-anchor="middle">
+    <!-- Brand Pill -->
+    <rect x="-90" y="-38" width="180" height="26" rx="13" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5" opacity="0.9" />
+    <text x="0" y="-21" fill="#fbbf24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="2.5">DELL</text>
+
+    <!-- Product Title -->
+    <text x="0" y="24" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">Dell Inspiron 15 3530 13th Gen Core i5 Laptop (1</text>
+    
+    <!-- Model / Category Badge -->
+    <text x="0" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">IN3530-i5-16512 • Certified Showroom Stock</text>
+
+    <!-- Nagda Official Authenticity -->
+    <text x="0" y="80" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="1">✓ SUHAG ELECTRONICS &amp; FURNITURE NAGDA</text>
+  </g>
+</svg>

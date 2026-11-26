@@ -14,6 +14,7 @@ import { MegaMenu } from "./MegaMenu";
 import { MobileNav } from "./MobileNav";
 import { SearchBar } from "@/components/common/SearchBar";
 import { BrandLogo } from "@/components/common/BrandLogo";
+import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { STORE_CONFIG, generateWhatsAppLink } from "@/lib/utils";
 
 export function Header() {
@@ -25,7 +26,7 @@ export function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200/80 transition-all">
+    <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#0c0f17]/90 backdrop-blur-md border-b border-neutral-200/80 dark:border-neutral-800/80 transition-colors">
       {/* 1. Subtle Apple-Style Announcement Bar */}
       <AnnouncementBar />
 
@@ -37,7 +38,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
-              className="p-2 -ml-2 rounded-xl text-neutral-700 hover:text-black hover:bg-neutral-100 lg:hidden focus:outline-none transition-colors"
+              className="p-2 -ml-2 rounded-xl text-neutral-700 hover:text-black hover:bg-neutral-100 dark:text-neutral-300 dark:hover:text-white dark:hover:bg-neutral-800 lg:hidden focus:outline-none transition-colors"
               aria-label="Open mobile menu"
             >
               <Menu className="w-5 h-5" />
@@ -52,15 +53,15 @@ export function Header() {
           </div>
 
           {/* Right: Direct Showroom Support & WhatsApp Specialist (Apple Store Style) */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {/* Direct Showroom Phone */}
             <a
               href={`tel:${STORE_CONFIG.phone}`}
-              className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 transition-colors"
+              className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800 transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-neutral-400" />
               <span>
-                Call: <strong className="font-semibold text-neutral-900">{STORE_CONFIG.displayPhone}</strong>
+                Call: <strong className="font-semibold text-neutral-900 dark:text-white">{STORE_CONFIG.displayPhone}</strong>
               </span>
             </a>
 
@@ -68,7 +69,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
-              className="p-2 rounded-xl text-neutral-700 hover:bg-neutral-100 md:hidden focus:outline-none"
+              className="p-2 rounded-xl text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800 md:hidden focus:outline-none"
               aria-label="Toggle search"
             >
               <Search className="w-5 h-5" />
@@ -77,10 +78,24 @@ export function Header() {
             {/* Custom Furniture Studio Link */}
             <Link
               href="/custom-furniture"
-              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 border border-neutral-200/80 transition-all"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:text-white dark:hover:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-700 transition-all"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span>Custom Studio</span>
+            </Link>
+
+            {/* Theme Toggle (Apple-style Sliding Switch) */}
+            <div className="flex items-center">
+              <ThemeToggle variant="switch" />
+            </div>
+
+            {/* Admin PIM Console Link */}
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 dark:text-blue-300 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 border border-blue-200/80 dark:border-blue-800/80 transition-all"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
+              <span>Admin PIM</span>
             </Link>
 
             {/* Minimalist WhatsApp Specialist Pill */}

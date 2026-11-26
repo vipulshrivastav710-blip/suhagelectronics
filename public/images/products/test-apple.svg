@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="rg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#090d16" />
+    </radialGradient>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="30" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" rx="32" fill="url(#rg)" />
+  <circle cx="400" cy="270" r="180" fill="#3b82f6" opacity="0.12" filter="url(#glow)" />
+
+  <!-- Device Frame / Silhouette -->
+  <g transform="translate(400, 260) scale(1.1)">
+    <!-- Smartphone Silhouette -->
+    <rect x="-80" y="-150" width="160" height="300" rx="28" fill="#0f172a" stroke="#475569" stroke-width="4" />
+    <rect x="-72" y="-142" width="144" height="284" rx="22" fill="#1e293b" />
+    <!-- Dynamic Island -->
+    <rect x="-24" y="-134" width="48" height="14" rx="7" fill="#020617" />
+    <!-- Screen graphic -->
+    <circle cx="0" cy="0" r="45" fill="url(#brandGrad)" opacity="0.3" filter="url(#glow)" />
+    <!-- Camera rings -->
+    <circle cx="-42" cy="-105" r="14" fill="#0f172a" stroke="#64748b" stroke-width="2.5" />
+    <circle cx="-42" cy="-70" r="14" fill="#0f172a" stroke="#64748b" stroke-width="2.5" />
+    <circle cx="-12" cy="-88" r="14" fill="#0f172a" stroke="#64748b" stroke-width="2.5" />
+  </g>
+
+  <!-- Brand & Product Typography -->
+  <g transform="translate(400, 480)" text-anchor="middle">
+    <rect x="-70" y="-36" width="140" height="24" rx="12" fill="#1e293b" stroke="#334155" />
+    <text x="0" y="-20" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="2">APPLE IPHONE</text>
+    
+    <text x="0" y="24" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700">iPhone 16 Pro Max</text>
+    <text x="0" y="52" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">Natural Titanium • 256GB • A18 Pro</text>
+    <text x="0" y="80" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="1">✓ AUTHORIZED SUHAG SHOWROOM NAGDA</text>
+  </g>
+</svg>

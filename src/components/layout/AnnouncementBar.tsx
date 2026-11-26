@@ -25,7 +25,15 @@ export function AnnouncementBar() {
           </div>
 
           {/* Right: Showroom Specialist Direct Touchpoints */}
-          <div className="flex items-center gap-4 shrink-0 text-neutral-300">
+          <div className="flex items-center gap-3 shrink-0 text-neutral-300">
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1.5 text-[10px] font-semibold bg-blue-500/20 text-blue-300 hover:bg-blue-500/30 border border-blue-400/30 px-2.5 py-0.5 rounded-full transition-colors"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+              <span>Admin &bull; Product Intelligence</span>
+            </Link>
+
             <a
               href={`tel:${STORE_CONFIG.phone}`}
               className="hidden md:inline-flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors"

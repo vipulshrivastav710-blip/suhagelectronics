@@ -8,6 +8,8 @@ import {
   Smartphone,
   Laptop,
   Headphones,
+  Printer,
+  Speaker,
   Armchair,
   BedDouble,
   DoorClosed,
@@ -41,6 +43,10 @@ export function CategoryIcon({ name, ...props }: CategoryIconProps) {
       return <Laptop {...props} />;
     case "Headphones":
       return <Headphones {...props} />;
+    case "Printer":
+      return <Printer {...props} />;
+    case "Speaker":
+      return <Speaker {...props} />;
     case "Armchair":
       return <Armchair {...props} />;
     case "BedDouble":

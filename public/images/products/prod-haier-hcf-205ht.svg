@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="rg-prod-haier-hcf-205ht" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#030712" />
+    </radialGradient>
+    <filter id="glow-prod-haier-hcf-205ht" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Studio Stage Background -->
+  <rect width="800" height="600" rx="28" fill="url(#rg-prod-haier-hcf-205ht)" />
+  <!-- Studio Stage Ambient Spotlight -->
+  <circle cx="400" cy="240" r="170" fill="#06b6d4" opacity="0.16" filter="url(#glow-prod-haier-hcf-205ht)" />
+
+  <!-- Ground Shadow / Reflection Ellipse -->
+  <ellipse cx="400" cy="385" rx="180" ry="24" fill="#000000" opacity="0.4" />
+
+  <!-- Stylized Product Silhouette Stage -->
+  <g transform="translate(400, 240)">
+    
+        <!-- Refrigerator Body -->
+        <rect x="-90" y="-135" width="180" height="270" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="4" />
+        <!-- Upper Freezer Door -->
+        <rect x="-82" y="-127" width="164" height="90" rx="8" fill="#334155" />
+        <!-- Lower Fridge Door -->
+        <rect x="-82" y="-30" width="164" height="158" rx="8" fill="#334155" />
+        <!-- Handles -->
+        <rect x="60" y="-100" width="8" height="40" rx="4" fill="#94a3b8" />
+        <rect x="60" y="-10" width="8" height="60" rx="4" fill="#94a3b8" />
+        <!-- Digital Dispenser / Panel -->
+        <rect x="-65" y="-105" width="35" height="50" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+        <text x="-47" y="-75" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">-18°C</text>
+      
+  </g>
+
+  <!-- Typography & Showroom Verification Footer -->
+  <g transform="translate(400, 475)" text-anchor="middle">
+    <!-- Brand Pill -->
+    <rect x="-90" y="-38" width="180" height="26" rx="13" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5" opacity="0.9" />
+    <text x="0" y="-21" fill="#06b6d4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="2.5">HAIER</text>
+
+    <!-- Product Title -->
+    <text x="0" y="24" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">Haier 205L 5-Star Inverter Convertible Deep Free</text>
+    
+    <!-- Model / Category Badge -->
+    <text x="0" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">HCF-205HT • Certified Showroom Stock</text>
+
+    <!-- Nagda Official Authenticity -->
+    <text x="0" y="80" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="1">✓ SUHAG ELECTRONICS &amp; FURNITURE NAGDA</text>
+  </g>
+</svg>

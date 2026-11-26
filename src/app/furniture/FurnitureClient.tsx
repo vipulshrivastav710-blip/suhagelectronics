@@ -177,19 +177,19 @@ export function FurnitureClient({
   ];
 
   return (
-    <div className="bg-[#FBFBFD] min-h-screen pb-16">
+    <div className="bg-[#FBFBFD] dark:bg-[#0c0f17] min-h-screen pb-16 transition-colors duration-200">
       {/* 1. Department Hero Header (Apple Minimalist Style) */}
-      <div className="bg-white border-b border-neutral-200/60 py-10 sm:py-14">
+      <div className="bg-white dark:bg-[#121622] border-b border-neutral-200/60 dark:border-neutral-800/80 py-10 sm:py-14 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-400 block mb-1">
                 Bespoke &amp; Modular Living
               </span>
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
                 Furniture.
               </h1>
-              <p className="text-xs sm:text-sm text-neutral-500 mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-2 leading-relaxed">
                 Discover bespoke sectionals, hydraulic solid wood beds, sliding wardrobes and marble dining suites. Handcrafted in our private workshop with 10-year timber warranties in Nagda.
               </p>
             </div>

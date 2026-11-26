@@ -94,7 +94,7 @@ export function SearchBar({
             }}
             onFocus={() => setIsOpen(true)}
             placeholder={placeholder}
-            className="w-full pl-10 pr-20 py-2 sm:py-2.5 bg-neutral-100/90 hover:bg-neutral-100 focus:bg-white text-neutral-900 placeholder:text-neutral-400 text-xs sm:text-sm rounded-full border border-transparent focus:border-neutral-300 focus:ring-2 focus:ring-neutral-200/60 shadow-2xs transition-all"
+            className="w-full pl-10 pr-20 py-2 sm:py-2.5 bg-neutral-100/90 dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700/80 focus:bg-white dark:focus:bg-neutral-800 text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 text-xs sm:text-sm rounded-full border border-transparent focus:border-neutral-300 dark:focus:border-neutral-700 focus:ring-2 focus:ring-neutral-200/60 dark:focus:ring-neutral-700/60 shadow-2xs transition-all"
           />
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none" />
 
@@ -105,7 +105,7 @@ export function SearchBar({
                 setQuery("");
                 setIsOpen(false);
               }}
-              className="absolute right-14 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 p-1"
+              className="absolute right-14 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 p-1"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -113,7 +113,7 @@ export function SearchBar({
 
           <button
             type="submit"
-            className="absolute right-1 top-1/2 -translate-y-1/2 bg-neutral-900 hover:bg-black text-white px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] font-medium tracking-wide transition-colors"
+            className="absolute right-1 top-1/2 -translate-y-1/2 bg-neutral-900 hover:bg-black dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-neutral-900 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-colors"
           >
             Search
           </button>
@@ -122,10 +122,10 @@ export function SearchBar({
 
       {/* Live Suggestions Dropdown */}
       {isOpen && query.trim().length >= 2 && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-apple-glass border border-neutral-200/80 overflow-hidden z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#121622] rounded-2xl shadow-apple-glass border border-neutral-200/80 dark:border-neutral-800 overflow-hidden z-50 animate-in fade-in slide-in-from-top-1 duration-150">
           {/* Quick Categories Match */}
           {categoryResults.length > 0 && (
-            <div className="p-3 bg-neutral-50/70 border-b border-neutral-100">
+            <div className="p-3 bg-neutral-50/70 dark:bg-neutral-900/60 border-b border-neutral-100 dark:border-neutral-800">
               <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider block mb-2">
                 Matching Categories
               </span>
@@ -139,7 +139,7 @@ export function SearchBar({
                         : `/furniture?category=${cat.slug}`
                     }
                     onClick={() => setIsOpen(false)}
-                    className="inline-flex items-center gap-1.5 text-xs bg-white text-neutral-700 hover:text-black hover:border-neutral-300 px-3 py-1 rounded-full border border-neutral-200 transition-colors shadow-2xs"
+                    className="inline-flex items-center gap-1.5 text-xs bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 hover:text-black dark:hover:text-white hover:border-neutral-300 dark:hover:border-neutral-600 px-3 py-1 rounded-full border border-neutral-200 dark:border-neutral-700 transition-colors shadow-2xs"
                   >
                     <span className="capitalize font-medium">{cat.name}</span>
                     <span className="text-[10px] text-neutral-400">
@@ -152,15 +152,15 @@ export function SearchBar({
           )}
 
           {/* Product Matches */}
-          <div className="p-2 divide-y divide-neutral-100 max-h-96 overflow-y-auto">
+          <div className="p-2 divide-y divide-neutral-100 dark:divide-neutral-800 max-h-96 overflow-y-auto">
             {productResults.length > 0 ? (
               productResults.map((product) => (
                 <div
                   key={product.id}
                   onClick={() => handleSelectProduct(product.slug)}
-                  className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-neutral-50 cursor-pointer transition-colors"
+                  className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-neutral-50 dark:hover:bg-neutral-800/60 cursor-pointer transition-colors"
                 >
-                  <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-neutral-100 shrink-0 border border-neutral-200/60">
+                  <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-800 shrink-0 border border-neutral-200/60 dark:border-neutral-700">
                     <Image
                       src={product.images[0]}
                       alt={product.name}
@@ -171,23 +171,23 @@ export function SearchBar({
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] uppercase font-bold text-neutral-900 bg-neutral-100 px-1.5 py-0.5 rounded">
+                      <span className="text-[10px] uppercase font-bold text-neutral-900 dark:text-white bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 rounded">
                         {product.brand}
                       </span>
-                      <span className="text-[11px] text-neutral-400 truncate">
+                      <span className="text-[11px] text-neutral-400 font-mono truncate">
                         {product.modelNumber}
                       </span>
                     </div>
-                    <p className="text-xs font-medium text-neutral-900 truncate mt-0.5">
+                    <p className="text-xs font-medium text-neutral-900 dark:text-white truncate mt-0.5">
                       {product.name}
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <span className="text-xs font-semibold text-neutral-900 block">
+                    <span className="text-xs font-semibold text-neutral-900 dark:text-white block">
                       {formatPrice(product.offerPrice)}
                     </span>
                     {product.mrp > product.offerPrice && (
-                      <span className="text-[10px] text-neutral-400 line-through">
+                      <span className="text-[10px] text-neutral-400 dark:text-neutral-500 line-through">
                         {formatPrice(product.mrp)}
                       </span>
                     )}

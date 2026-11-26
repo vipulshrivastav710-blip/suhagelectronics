@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="rg-prod-master-suhagfurniture-sf-alm-st03" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#2e1065" />
+      <stop offset="100%" stop-color="#150630" />
+    </radialGradient>
+    <filter id="glow-prod-master-suhagfurniture-sf-alm-st03" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Studio Stage Background -->
+  <rect width="800" height="600" rx="28" fill="url(#rg-prod-master-suhagfurniture-sf-alm-st03)" />
+  <!-- Studio Stage Ambient Spotlight -->
+  <circle cx="400" cy="240" r="170" fill="#fbbf24" opacity="0.16" filter="url(#glow-prod-master-suhagfurniture-sf-alm-st03)" />
+
+  <!-- Ground Shadow / Reflection Ellipse -->
+  <ellipse cx="400" cy="385" rx="180" ry="24" fill="#000000" opacity="0.4" />
+
+  <!-- Stylized Product Silhouette Stage -->
+  <g transform="translate(400, 240)">
+    
+        <!-- Bed Headboard -->
+        <rect x="-140" y="-105" width="280" height="110" rx="14" fill="#334155" stroke="#64748b" stroke-width="4" />
+        <!-- Tufting Lines -->
+        <line x1="-70" y1="-105" x2="-70" y2="5" stroke="#475569" stroke-width="2" />
+        <line x1="0" y1="-105" x2="0" y2="5" stroke="#475569" stroke-width="2" />
+        <line x1="70" y1="-105" x2="70" y2="5" stroke="#475569" stroke-width="2" />
+        <!-- Mattress & Bed Base -->
+        <rect x="-130" y="-5" width="260" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" />
+        <rect x="-135" y="55" width="270" height="25" rx="4" fill="#1e293b" />
+        <!-- Pillows -->
+        <rect x="-115" y="-25" width="95" height="35" rx="8" fill="#e2e8f0" stroke="#94a3b8" />
+        <rect x="20" y="-25" width="95" height="35" rx="8" fill="#e2e8f0" stroke="#94a3b8" />
+      
+  </g>
+
+  <!-- Typography & Showroom Verification Footer -->
+  <g transform="translate(400, 475)" text-anchor="middle">
+    <!-- Brand Pill -->
+    <rect x="-90" y="-38" width="180" height="26" rx="13" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5" opacity="0.9" />
+    <text x="0" y="-21" fill="#fbbf24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="2.5">SUHAG FURNITURE</text>
+
+    <!-- Product Title -->
+    <text x="0" y="24" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">Suhag Heavy Gauge 3-Door Steel Almirah with Lock</text>
+    
+    <!-- Model / Category Badge -->
+    <text x="0" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">SF-ALM-ST03 • Certified Showroom Stock</text>
+
+    <!-- Nagda Official Authenticity -->
+    <text x="0" y="80" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="1">✓ SUHAG ELECTRONICS &amp; FURNITURE NAGDA</text>
+  </g>
+</svg>

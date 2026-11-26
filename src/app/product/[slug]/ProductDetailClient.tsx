@@ -92,6 +92,7 @@ export function ProductDetailClient({
                 productName={product.name}
                 badge={product.badge}
                 discountPercentage={product.discountPercentage}
+                productId={product.id}
               />
 
               {/* Share & Trust badges beneath gallery */}

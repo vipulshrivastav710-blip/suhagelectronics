@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="rg-prod-master-orientelectric-cd5002h" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#2e1065" />
+      <stop offset="100%" stop-color="#150630" />
+    </radialGradient>
+    <filter id="glow-prod-master-orientelectric-cd5002h" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Studio Stage Background -->
+  <rect width="800" height="600" rx="28" fill="url(#rg-prod-master-orientelectric-cd5002h)" />
+  <!-- Studio Stage Ambient Spotlight -->
+  <circle cx="400" cy="240" r="170" fill="#fbbf24" opacity="0.16" filter="url(#glow-prod-master-orientelectric-cd5002h)" />
+
+  <!-- Ground Shadow / Reflection Ellipse -->
+  <ellipse cx="400" cy="385" rx="180" ry="24" fill="#000000" opacity="0.4" />
+
+  <!-- Stylized Product Silhouette Stage -->
+  <g transform="translate(400, 240)">
+    
+        <!-- Split AC Indoor Unit -->
+        <rect x="-165" y="-60" width="330" height="120" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="4" />
+        <!-- Louver Air Vent -->
+        <rect x="-145" y="25" width="290" height="18" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+        <!-- Digital Temperature Display -->
+        <rect x="75" y="-35" width="55" height="25" rx="5" fill="#020617" />
+        <text x="102" y="-18" fill="#38bdf8" font-size="14" font-weight="bold" font-family="monospace" text-anchor="middle">16°C</text>
+        <!-- Cooling Waves -->
+        <path d="M-80,65 Q0,95 80,65" stroke="#38bdf8" stroke-width="3" fill="none" opacity="0.7" />
+        <path d="M-60,85 Q0,115 60,85" stroke="#38bdf8" stroke-width="2.5" fill="none" opacity="0.5" />
+        <!-- Brand Badge on Unit -->
+        <rect x="-145" y="-35" width="45" height="12" rx="3" fill="#334155" />
+      
+  </g>
+
+  <!-- Typography & Showroom Verification Footer -->
+  <g transform="translate(400, 475)" text-anchor="middle">
+    <!-- Brand Pill -->
+    <rect x="-90" y="-38" width="180" height="26" rx="13" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5" opacity="0.9" />
+    <text x="0" y="-21" fill="#fbbf24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="2.5">ORIENT ELECTRIC</text>
+
+    <!-- Product Title -->
+    <text x="0" y="24" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">Orient Electric 50L Knight+ Desert Air Cooler</text>
+    
+    <!-- Model / Category Badge -->
+    <text x="0" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">CD5002H • Certified Showroom Stock</text>
+
+    <!-- Nagda Official Authenticity -->
+    <text x="0" y="80" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="1">✓ SUHAG ELECTRONICS &amp; FURNITURE NAGDA</text>
+  </g>
+</svg>
