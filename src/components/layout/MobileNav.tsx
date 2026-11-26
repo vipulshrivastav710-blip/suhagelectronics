@@ -14,7 +14,7 @@ import {
   Clock,
 } from "lucide-react";
 import { CATEGORIES } from "@/data/categories";
-import { STORE_CONFIG, generateWhatsAppLink } from "@/lib/utils";
+import { generateTelLink, generateWhatsAppLink } from "@/lib/utils";
 import { CategoryIcon } from "@/components/common/CategoryIcon";
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
@@ -65,11 +65,11 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
         {/* Action Shortcuts (Clean Touch Targets) */}
         <div className="p-3 bg-neutral-50/80 border-b border-neutral-200/70 grid grid-cols-2 gap-2">
           <a
-            href={`tel:${STORE_CONFIG.phone}`}
+            href={generateTelLink()}
             className="flex items-center justify-center gap-1.5 bg-white border border-neutral-200/80 rounded-full py-2 px-3 text-xs font-semibold text-neutral-800 shadow-2xs hover:bg-neutral-100 active:scale-95 transition-all"
           >
             <Phone className="w-3.5 h-3.5 text-neutral-600" />
-            <span>Call Store</span>
+            <span>Call Enquiry</span>
           </a>
           <a
             href={whatsappUrl}

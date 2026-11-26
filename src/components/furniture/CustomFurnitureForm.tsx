@@ -80,7 +80,7 @@ export function CustomFurnitureForm({
   };
 
   const whatsappBespokeUrl = generateWhatsAppLink(
-    `Hello SUHAG Master Carpenter! I want to discuss custom furniture: ${formData.furnitureType} for my ${formData.roomType}. Material preference: ${formData.materialPreference}. Dimensions: ${formData.approxDimensions || "To be measured"}. Please connect with me.`
+    `Hello ${STORE_CONFIG.enquiryContactName}! I want to discuss custom furniture: ${formData.furnitureType} for my ${formData.roomType}.\nName: ${formData.name || "Not provided"}\nPhone: ${formData.phone || "Not provided"}\nEmail: ${formData.email || "Not provided"}\nCity: ${formData.city || "Not provided"}\nMaterial preference: ${formData.materialPreference}\nDimensions: ${formData.approxDimensions || "To be measured"}\nBudget: ${formData.budgetRange}\nNotes: ${formData.notes || "None"}`
   );
 
   return (
@@ -112,7 +112,7 @@ export function CustomFurnitureForm({
               Reference Token: <span className="font-mono font-bold text-amber-800">{submittedId}</span>
             </p>
             <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-              Our lead interior wood artisan will review your dimensions and contact you via phone/WhatsApp with wood grain samples and preliminary 3D space diagrams.
+              Continue on WhatsApp to send your furniture requirements and contact details directly to {STORE_CONFIG.enquiryContactName}.
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -123,7 +123,7 @@ export function CustomFurnitureForm({
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-6 py-3 rounded-xl shadow-xs transition-colors"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
-                <span>Send Reference Photos on WhatsApp</span>
+                <span>Send Details on WhatsApp</span>
               </a>
               <button
                 type="button"

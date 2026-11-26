@@ -40,7 +40,13 @@ import { CATEGORIES } from "@/data/categories";
 import { BRANDS } from "@/data/brands";
 import { HERO_BANNERS, PROMO_OFFERS } from "@/data/banners";
 import { Product, ProductEnquiry, CustomFurnitureRequest, Department } from "@/types";
-import { STORE_CONFIG, formatPrice, generateWhatsAppLink } from "@/lib/utils";
+import {
+  STORE_CONFIG,
+  formatPhoneNumber,
+  formatPrice,
+  generateTelLink,
+  generateWhatsAppLink,
+} from "@/lib/utils";
 
 // Initial seed customer enquiries for realistic admin management
 const INITIAL_ENQUIRIES: (ProductEnquiry & { status: "New" | "In Progress" | "Completed"; date: string })[] = [
@@ -539,8 +545,8 @@ export default function AdminConsolePage({
               </span>
             </div>
             <div className="flex items-center gap-2 text-neutral-400 font-mono text-[10px]">
-              <a href="tel:+917067529924" className="text-emerald-400 hover:underline">
-                +91 70675 29924
+              <a href={generateTelLink()} className="text-emerald-400 hover:underline">
+                {formatPhoneNumber()}
               </a>
             </div>
             <div className="truncate font-mono text-[9px] text-slate-400">
@@ -1331,8 +1337,8 @@ export default function AdminConsolePage({
             <div className="flex items-center gap-3 text-[11px] text-slate-600">
               <span className="font-medium text-slate-800">Created by Vipul Shrivastav</span>
               <span>&bull;</span>
-              <a href="tel:+917067529924" className="hover:text-blue-600 font-mono text-emerald-600 font-semibold">
-                +91 70675 29924
+              <a href={generateTelLink()} className="hover:text-blue-600 font-mono text-emerald-600 font-semibold">
+                {formatPhoneNumber()}
               </a>
               <span>&bull;</span>
               <a href="mailto:vipulshrivasatav07@gmail.com" className="hover:text-blue-600 font-mono text-blue-600">

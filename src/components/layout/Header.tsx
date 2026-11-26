@@ -15,7 +15,7 @@ import { MobileNav } from "./MobileNav";
 import { SearchBar } from "@/components/common/SearchBar";
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
-import { STORE_CONFIG, generateWhatsAppLink } from "@/lib/utils";
+import { formatPhoneNumber, generateTelLink, STORE_CONFIG, generateWhatsAppLink } from "@/lib/utils";
 
 export function Header() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -56,12 +56,12 @@ export function Header() {
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {/* Direct Showroom Phone */}
             <a
-              href={`tel:${STORE_CONFIG.phone}`}
+              href={generateTelLink()}
               className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800 transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-neutral-400" />
               <span>
-                Call: <strong className="font-semibold text-neutral-900 dark:text-white">{STORE_CONFIG.displayPhone}</strong>
+                Call {STORE_CONFIG.enquiryContactName}: <strong className="font-semibold text-neutral-900 dark:text-white">{formatPhoneNumber()}</strong>
               </span>
             </a>
 

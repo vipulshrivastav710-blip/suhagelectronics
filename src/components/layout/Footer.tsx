@@ -12,7 +12,7 @@ import {
   Sparkles,
   Globe,
 } from "lucide-react";
-import { STORE_CONFIG, generateWhatsAppLink } from "@/lib/utils";
+import { formatPhoneNumber, generateTelLink, STORE_CONFIG, generateWhatsAppLink } from "@/lib/utils";
 import { BrandLogo } from "@/components/common/BrandLogo";
 
 export function Footer() {
@@ -96,15 +96,15 @@ export function Footer() {
               <div className="flex items-center gap-2 pt-1">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
                 <div className="flex items-center gap-2">
-                  <a href={`tel:${STORE_CONFIG.phone}`} className="hover:text-white font-bold text-emerald-400">
-                    {STORE_CONFIG.displayPhone}
+                  <a href={generateTelLink()} className="hover:text-white font-bold text-emerald-400">
+                    {formatPhoneNumber()}
                   </a>
-                  <span className="text-slate-500">/</span>
-                  <a href={`tel:${STORE_CONFIG.secondaryPhone}`} className="hover:text-white font-semibold">
-                    {STORE_CONFIG.secondaryPhone}
-                  </a>
-                  <span className="text-slate-400">({STORE_CONFIG.proprietor})</span>
+                  <span className="text-slate-400">({STORE_CONFIG.enquiryContactName} — Enquiries)</span>
                 </div>
+              </div>
+
+              <div className="pl-6 text-[11px] text-slate-400">
+                Showroom lines: {STORE_CONFIG.displayPhone} / {STORE_CONFIG.secondaryPhone}
               </div>
 
               <div className="flex items-center gap-2">
@@ -283,11 +283,11 @@ export function Footer() {
 
           <div className="flex items-center gap-4 text-neutral-300">
             <a
-              href="tel:+917067529924"
+              href={generateTelLink()}
               className="hover:text-emerald-400 transition-colors flex items-center gap-1.5 font-mono text-[11px]"
             >
               <Phone className="w-3 h-3 text-emerald-400" />
-              <span>+91 70675 29924</span>
+              <span>{formatPhoneNumber()}</span>
             </a>
 
             <span className="text-neutral-700">&bull;</span>
