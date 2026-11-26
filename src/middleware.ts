@@ -1,47 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getToken } from "next-auth/jwt";
-import { isAllowedAdminEmail } from "@/lib/adminAuth";
+import { getAdminAuthStatus } from "@/lib/adminAuth";
 
-export async function middleware(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
+export function middleware(request: NextRequest) {
+  const { configured, authorized } = getAdminAuthStatus(request.headers);
 
-  if (pathname === "/admin/sign-in") {
+  if (authorized) {
     return NextResponse.next();
   }
 
-  const isIntelligenceApi = pathname === "/api/intelligence";
-  if (!process.env.NEXTAUTH_SECRET) {
-    if (isIntelligenceApi) {
-      return NextResponse.json(
-        { success: false, error: "Admin authentication is not configured" },
-        { status: 503 }
-      );
-    }
-
-    return NextResponse.redirect(new URL("/admin/sign-in", request.url));
-  }
-
-  const token = await getToken({
-    req: request,
-    secret: process.env.NEXTAUTH_SECRET,
-  });
-
-  if (isAllowedAdminEmail(token?.email)) {
-    return NextResponse.next();
-  }
-
-  if (isIntelligenceApi) {
+  if (!configured) {
     return NextResponse.json(
-      { success: false, error: "Unauthorized" },
-      { status: 401 }
+      { error: "Admin authentication is not configured" },
+      { status: 503 }
     );
   }
 
-  const signInUrl = new URL("/admin/sign-in", request.url);
-  signInUrl.searchParams.set("callbackUrl", request.url);
-  return NextResponse.redirect(signInUrl);
+  const headers = new Headers({
+    "WWW-Authenticate": 'Basic realm="SUHAG Admin", charset="UTF-8"',
+  });
+
+  if (request.nextUrl.pathname.startsWith("/api/")) {
+    return NextResponse.json(
+      { error: "Unauthorized" },
+      { status: 401, headers }
+    );
+  }
+
+  return new NextResponse("Authentication required", {
+    status: 401,
+    headers,
+  });
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/intelligence"],
+  matcher: ["/admin/:path*", "/api/admin/:path*", "/api/intelligence"],
 };

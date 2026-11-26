@@ -1,24 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
 import { getPimStore } from '@/lib/intelligence/pimStore';
-import { authOptions } from '@/lib/auth';
-import { isAdminAuthConfigured, isAllowedAdminEmail } from '@/lib/adminAuth';
+import { getAdminAuthStatus } from '@/lib/adminAuth';
 
-async function isAuthorizedAdmin() {
-  if (!isAdminAuthConfigured()) {
-    return false;
-  }
-
-  const session = await getServerSession(authOptions);
-  return isAllowedAdminEmail(session?.user?.email);
-}
-
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    if (!(await isAuthorizedAdmin())) {
+    const auth = getAdminAuthStatus(req.headers);
+    if (!auth.authorized) {
       return NextResponse.json(
-        { success: false, error: 'Unauthorized' },
-        { status: 401 }
+        {
+          success: false,
+          error: auth.configured
+            ? 'Unauthorized'
+            : 'Admin authentication is not configured',
+        },
+        {
+          status: auth.configured ? 401 : 503,
+          headers: auth.configured
+            ? { 'WWW-Authenticate': 'Basic realm="SUHAG Admin", charset="UTF-8"' }
+            : undefined,
+        }
       );
     }
 
@@ -35,10 +35,21 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    if (!(await isAuthorizedAdmin())) {
+    const auth = getAdminAuthStatus(req.headers);
+    if (!auth.authorized) {
       return NextResponse.json(
-        { success: false, error: 'Unauthorized' },
-        { status: 401 }
+        {
+          success: false,
+          error: auth.configured
+            ? 'Unauthorized'
+            : 'Admin authentication is not configured',
+        },
+        {
+          status: auth.configured ? 401 : 503,
+          headers: auth.configured
+            ? { 'WWW-Authenticate': 'Basic realm="SUHAG Admin", charset="UTF-8"' }
+            : undefined,
+        }
       );
     }
 

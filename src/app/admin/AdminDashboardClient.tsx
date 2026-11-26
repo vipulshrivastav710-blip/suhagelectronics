@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { signOut } from "next-auth/react";
 import {
   LayoutDashboard,
   Package,
@@ -32,7 +31,6 @@ import {
   Check,
   AlertCircle,
   Cpu,
-  LogOut,
   Upload,
 } from "lucide-react";
 import ProductIntelligenceModule from "@/components/admin/ProductIntelligenceModule";
@@ -136,17 +134,15 @@ type AdminTab =
 
 export default function AdminConsolePage({
   adminName,
-  adminEmail,
 }: {
   adminName: string;
-  adminEmail: string;
 }) {
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
   const [productsList, setProductsList] = useState<Product[]>(PRODUCTS);
   const [enquiriesList, setEnquiriesList] = useState(INITIAL_ENQUIRIES);
   const [customRequestsList, setCustomRequestsList] = useState(INITIAL_CUSTOM_REQUESTS);
   const adminProfile = {
-    name: adminName || adminEmail,
+    name: adminName,
     role: "Administrator",
     initials: adminName
       ? adminName
@@ -156,7 +152,7 @@ export default function AdminConsolePage({
           .slice(0, 2)
           .join("")
           .toUpperCase()
-      : adminEmail.slice(0, 2).toUpperCase(),
+      : "AD",
     badgeColor: "bg-blue-600",
   };
 
@@ -532,14 +528,6 @@ export default function AdminConsolePage({
                 <p className="text-[10px] text-slate-400">{adminProfile.role}</p>
               </div>
             </div>
-
-            <button
-              onClick={() => signOut({ callbackUrl: "/admin/sign-in" })}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-800 transition-colors"
-              title="Sign out"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
           </div>
 
           {/* Creator Attribution */}

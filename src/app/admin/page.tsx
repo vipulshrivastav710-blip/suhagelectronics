@@ -1,27 +1,14 @@
-import { getServerSession } from "next-auth";
-import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import AdminDashboardClient from "@/app/admin/AdminDashboardClient";
-import { authOptions } from "@/lib/auth";
-import { isAdminAuthConfigured, isAllowedAdminEmail } from "@/lib/adminAuth";
+import { getAdminAuthStatus } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
-  if (!isAdminAuthConfigured()) {
-    redirect("/admin/sign-in");
+  if (!getAdminAuthStatus(headers()).authorized) {
+    notFound();
   }
 
-  const session = await getServerSession(authOptions);
-  const email = session?.user?.email;
-
-  if (!isAllowedAdminEmail(email)) {
-    redirect("/admin/sign-in");
-  }
-
-  return (
-    <AdminDashboardClient
-      adminEmail={email}
-      adminName={session?.user?.name ?? email}
-    />
-  );
+  return <AdminDashboardClient adminName="Administrator" />;
 }
