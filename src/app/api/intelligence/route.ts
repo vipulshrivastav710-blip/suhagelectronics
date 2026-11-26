@@ -1,8 +1,27 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPimStore } from '@/lib/intelligence/pimStore';
+import { getAdminAuthStatus } from '@/lib/adminAuth';
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
+    const auth = getAdminAuthStatus(req.headers);
+    if (!auth.authorized) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: auth.configured
+            ? 'Unauthorized'
+            : 'Admin authentication is not configured',
+        },
+        {
+          status: auth.configured ? 401 : 503,
+          headers: auth.configured
+            ? { 'WWW-Authenticate': 'Basic realm="SUHAG Admin", charset="UTF-8"' }
+            : undefined,
+        }
+      );
+    }
+
     const pim = getPimStore();
     const state = pim.getState();
     return NextResponse.json({ success: true, data: state });
@@ -16,6 +35,24 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    const auth = getAdminAuthStatus(req.headers);
+    if (!auth.authorized) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: auth.configured
+            ? 'Unauthorized'
+            : 'Admin authentication is not configured',
+        },
+        {
+          status: auth.configured ? 401 : 503,
+          headers: auth.configured
+            ? { 'WWW-Authenticate': 'Basic realm="SUHAG Admin", charset="UTF-8"' }
+            : undefined,
+        }
+      );
+    }
+
     const body = await req.json();
     const { action, payload } = body;
     const pim = getPimStore();

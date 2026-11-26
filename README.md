@@ -41,6 +41,7 @@ Inspired by modern national retail shopping experiences (such as Croma.com), bui
 | `/search` | **Search & Discovery**: Real-time product search with query parameters (`?q=...`), multi-faceted filters, and empty-state recommendations. |
 | `/about` | **About SUHAG**: 25+ years heritage (established 1998 in Indore), brand story, milestone timeline, and showroom introduction. |
 | `/contact` | **Contact & Showroom**: Showroom address, opening hours (10:30 AM – 9:30 PM), phone, email, GSTIN, and direct consultation request form. |
+| `/admin` | **Admin Dashboard**: Management console protected by HTTP Basic Authentication. |
 | `/sitemap.xml` | Dynamic XML sitemap covering all static pages and product routes. |
 | `/robots.txt` | Standard search crawler guidelines. |
 
@@ -66,6 +67,8 @@ suhag_electronics&furniture/
 ├── src/
 │   ├── app/                    # Next.js App Router routes
 │   │   ├── about/              # About SUHAG story & history
+│   │   ├── admin/              # Admin dashboard
+│   │   ├── api/intelligence/   # Admin-only product intelligence API
 │   │   ├── contact/            # Store locator & enquiry form
 │   │   ├── custom-furniture/   # Bespoke woodwork studio & request form
 │   │   ├── electronics/        # Electronics department catalog
@@ -89,6 +92,7 @@ suhag_electronics&furniture/
 │   ├── services/               # Supabase-ready ProductService layer
 │   └── types/                  # Strict TypeScript data models
 ├── next.config.mjs
+├── src/middleware.ts          # Admin route and API Basic Auth enforcement
 ├── package.json
 ├── postcss.config.mjs
 ├── tailwind.config.ts
@@ -109,6 +113,25 @@ To connect Supabase in the next phase:
 ---
 
 ## 🏃 Running the Application
+
+### Admin HTTP Basic Authentication
+
+The admin dashboard at `/admin` is protected by HTTP Basic Authentication.
+Open `/admin` directly in a browser; the browser's built-in credential prompt
+will appear. No admin link or button is exposed on public storefront pages.
+Browsers may cache Basic Auth credentials for the session; close the browser to
+clear them.
+
+Configure these environment variables in the Vercel project settings for each
+environment that should allow admin access:
+
+- `ADMIN_BASIC_AUTH_USERNAME`: the admin username.
+- `ADMIN_BASIC_AUTH_PASSWORD`: a long, unique admin password.
+
+Set both values only in Vercel or a local `.env.local`; never commit credentials
+or put them in client-side code. Keep the deployed site on HTTPS so credentials
+are encrypted in transit. Access is denied when either value is missing. The
+`.env.example` file contains blank placeholders only.
 
 ### Production Build:
 ```bash
