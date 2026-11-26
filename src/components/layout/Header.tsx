@@ -89,15 +89,6 @@ export function Header() {
               <ThemeToggle variant="switch" />
             </div>
 
-            {/* Admin PIM Console Link */}
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 dark:text-blue-300 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 border border-blue-200/80 dark:border-blue-800/80 transition-all"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
-              <span>Admin PIM</span>
-            </Link>
-
             {/* Minimalist WhatsApp Specialist Pill */}
             <a
               href={whatsappGeneralUrl}
