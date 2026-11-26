@@ -119,6 +119,8 @@ To connect Supabase in the next phase:
 The admin dashboard at `/admin` is protected by HTTP Basic Authentication.
 Open `/admin` directly in a browser; the browser's built-in credential prompt
 will appear. No admin link or button is exposed on public storefront pages.
+Browsers may cache Basic Auth credentials for the session; close the browser to
+clear them.
 
 Configure these environment variables in the Vercel project settings for each
 environment that should allow admin access:
