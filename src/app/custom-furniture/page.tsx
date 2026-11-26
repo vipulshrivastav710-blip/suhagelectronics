@@ -13,7 +13,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { CustomFurnitureForm } from "@/components/furniture/CustomFurnitureForm";
-import { STORE_CONFIG, generateWhatsAppLink } from "@/lib/utils";
+import { formatPhoneNumber, generateTelLink, STORE_CONFIG, generateWhatsAppLink } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Custom Furniture Studio | Handcrafted Teak & Sheesham Bespoke Woodwork",
@@ -88,11 +88,11 @@ export default function CustomFurniturePage() {
               </a>
 
               <a
-                href={`tel:${STORE_CONFIG.phone}`}
+                href={generateTelLink()}
                 className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-5 py-3.5 rounded-xl border border-white/20 transition-colors"
               >
                 <Phone className="w-4 h-4 text-amber-400" />
-                <span>Call {STORE_CONFIG.displayPhone}</span>
+                <span>Call {formatPhoneNumber()}</span>
               </a>
             </div>
           </div>

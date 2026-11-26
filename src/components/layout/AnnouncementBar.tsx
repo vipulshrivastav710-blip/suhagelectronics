@@ -1,6 +1,6 @@
 import React from "react";
 import { Phone, MessageCircle, MapPin, Clock, Mail } from "lucide-react";
-import { STORE_CONFIG, generateWhatsAppLink } from "@/lib/utils";
+import { formatPhoneNumber, generateTelLink, STORE_CONFIG, generateWhatsAppLink } from "@/lib/utils";
 
 export function AnnouncementBar() {
   const whatsappUrl = generateWhatsAppLink(
@@ -26,11 +26,11 @@ export function AnnouncementBar() {
           {/* Right: Showroom Specialist Direct Touchpoints */}
           <div className="flex items-center gap-3 shrink-0 text-neutral-300">
             <a
-              href={`tel:${STORE_CONFIG.phone}`}
+              href={generateTelLink()}
               className="hidden md:inline-flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors"
             >
               <Phone className="w-3 h-3 text-neutral-400" />
-              <span>Mahesh Punjabi: <strong className="text-white font-medium">{STORE_CONFIG.displayPhone}</strong></span>
+              <span>{STORE_CONFIG.enquiryContactName}: <strong className="text-white font-medium">{formatPhoneNumber()}</strong></span>
             </a>
 
             <a

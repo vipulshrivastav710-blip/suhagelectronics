@@ -22,7 +22,7 @@ import { FurnitureSpecsTable } from "@/components/product/FurnitureSpecsTable";
 import { EnquiryModal } from "@/components/product/EnquiryModal";
 import { ProductCard } from "@/components/product/ProductCard";
 import { CustomFurnitureForm } from "@/components/furniture/CustomFurnitureForm";
-import { formatPrice, generateWhatsAppLink, STORE_CONFIG } from "@/lib/utils";
+import { formatPrice, generateTelLink, generateWhatsAppLink, STORE_CONFIG } from "@/lib/utils";
 
 interface ProductDetailClientProps {
   product: Product;
@@ -365,7 +365,7 @@ export function ProductDetailClient({
 
         <div className="flex items-center gap-2 shrink-0">
           <a
-            href={`tel:${STORE_CONFIG.phone}`}
+            href={generateTelLink()}
             className="p-2.5 rounded-full bg-neutral-100 text-neutral-800 hover:bg-neutral-200 transition-colors"
             aria-label="Call Showroom"
           >

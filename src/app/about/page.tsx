@@ -13,7 +13,7 @@ import {
   ArrowRight,
   Phone,
 } from "lucide-react";
-import { STORE_CONFIG } from "@/lib/utils";
+import { generateTelLink, STORE_CONFIG } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "About SUHAG | Celebrating Homes in Nagda with Electronics & Furniture",
@@ -170,7 +170,7 @@ export default function AboutPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href={`tel:${STORE_CONFIG.phone}`}
+              href={generateTelLink()}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-5 py-3.5 rounded-xl border border-white/20 transition-colors"
             >
               <Phone className="w-4 h-4 text-emerald-400" />

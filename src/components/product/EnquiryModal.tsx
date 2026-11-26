@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { X, CheckCircle2, Phone, MessageCircle, Send, AlertCircle } from "lucide-react";
 import { Product, ProductEnquiry } from "@/types";
 import { productService } from "@/services/productService";
-import { formatPrice, generateWhatsAppLink } from "@/lib/utils";
+import { formatPrice, generateWhatsAppLink, STORE_CONFIG } from "@/lib/utils";
 
 interface EnquiryModalProps {
   product: Product;
@@ -62,7 +62,7 @@ export function EnquiryModal({ product, isOpen, onClose }: EnquiryModalProps) {
   };
 
   const directWhatsAppUrl = generateWhatsAppLink(
-    `Hello SUHAG! I am interested in: ${product.name} (SKU: ${product.sku}, Offer Price: ${formatPrice(product.offerPrice)}). Please share current showroom availability and festive discount.`
+    `Hello ${STORE_CONFIG.enquiryContactName}! I am interested in: ${product.name} (SKU: ${product.sku}, Offer Price: ${formatPrice(product.offerPrice)}).\nName: ${formData.name || "Not provided"}\nPhone: ${formData.phone || "Not provided"}\nEmail: ${formData.email || "Not provided"}\nCity: ${formData.city || "Not provided"}\nPreferred contact: ${formData.preferredContact}\nQuestions: ${formData.message || "Please share current showroom availability and offers."}`
   );
 
   return (
@@ -126,7 +126,7 @@ export function EnquiryModal({ product, isOpen, onClose }: EnquiryModalProps) {
                   Reference ID: <span className="font-mono font-semibold text-neutral-800">{submittedId}</span>
                 </p>
                 <p className="text-xs text-neutral-600 mt-2 max-w-sm mx-auto leading-relaxed">
-                  Our showroom advisor will reach out to you via your preferred channel with final festive pricing and stock status.
+                  Continue on WhatsApp to send these product and contact details directly to {STORE_CONFIG.enquiryContactName}.
                 </p>
               </div>
 
@@ -138,7 +138,7 @@ export function EnquiryModal({ product, isOpen, onClose }: EnquiryModalProps) {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-neutral-900 hover:bg-black text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-all apple-pill"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-400 fill-current" />
-                  <span>Chat on WhatsApp Now</span>
+                  <span>Send Enquiry on WhatsApp</span>
                 </a>
                 <button
                   onClick={onClose}

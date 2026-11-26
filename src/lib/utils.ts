@@ -11,10 +11,11 @@ export const STORE_CONFIG = {
   tagline: "Rishte Jo Banaye Behtar Zindagi",
   taglineHindi: "रिश्ते जो बनाये बेहतर ज़िंदगी",
   proprietor: "Mahesh Punjabi",
+  enquiryContactName: "Vipul Shrivastav",
+  enquiryPhone: "+917067529924",
   phone: "+91 98274 30000",
   secondaryPhone: "+91 97541 30000",
   displayPhone: "+91 98274 30000",
-  whatsappNumber: "919827430000",
   email: "suhag.gift@gmail.com",
   website: "www.suhagelectronics.com",
   socialHandle: "@suhagelectronics",
@@ -39,9 +40,21 @@ export function calculateDiscount(mrp: number, offerPrice: number): number {
   return Math.round(((mrp - offerPrice) / mrp) * 100);
 }
 
-export function generateWhatsAppLink(message: string, phone: string = STORE_CONFIG.whatsappNumber): string {
+export function generateTelLink(phone: string = STORE_CONFIG.enquiryPhone): string {
+  const digits = phone.replace(/\D/g, "");
+  return `tel:+${digits}`;
+}
+
+export function formatPhoneNumber(phone: string = STORE_CONFIG.enquiryPhone): string {
+  const digits = phone.replace(/\D/g, "");
+  const nationalNumber = digits.startsWith("91") ? digits.slice(2) : digits;
+  return `+91 ${nationalNumber.slice(0, 5)} ${nationalNumber.slice(5)}`;
+}
+
+export function generateWhatsAppLink(message: string, phone: string = STORE_CONFIG.enquiryPhone): string {
   const encoded = encodeURIComponent(message.trim());
-  return `https://wa.me/${phone}?text=${encoded}`;
+  const digits = phone.replace(/\D/g, "");
+  return `https://wa.me/${digits}?text=${encoded}`;
 }
 
 export function formatDimensions(d: { length: number; width: number; height: number; unit: string }): string {
