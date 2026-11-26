@@ -41,6 +41,8 @@ Inspired by modern national retail shopping experiences (such as Croma.com), bui
 | `/search` | **Search & Discovery**: Real-time product search with query parameters (`?q=...`), multi-faceted filters, and empty-state recommendations. |
 | `/about` | **About SUHAG**: 25+ years heritage (established 1998 in Indore), brand story, milestone timeline, and showroom introduction. |
 | `/contact` | **Contact & Showroom**: Showroom address, opening hours (10:30 AM – 9:30 PM), phone, email, GSTIN, and direct consultation request form. |
+| `/admin` | **Admin Dashboard**: Google SSO-protected management console; only the configured admin account is authorized. |
+| `/admin/sign-in` | Google OAuth sign-in for the admin dashboard. |
 | `/sitemap.xml` | Dynamic XML sitemap covering all static pages and product routes. |
 | `/robots.txt` | Standard search crawler guidelines. |
 
@@ -66,6 +68,9 @@ suhag_electronics&furniture/
 ├── src/
 │   ├── app/                    # Next.js App Router routes
 │   │   ├── about/              # About SUHAG story & history
+│   │   ├── admin/              # Admin dashboard and Google sign-in
+│   │   ├── api/auth/           # NextAuth Google OAuth callbacks
+│   │   ├── api/intelligence/   # Admin-only product intelligence API
 │   │   ├── contact/            # Store locator & enquiry form
 │   │   ├── custom-furniture/   # Bespoke woodwork studio & request form
 │   │   ├── electronics/        # Electronics department catalog
@@ -89,6 +94,7 @@ suhag_electronics&furniture/
 │   ├── services/               # Supabase-ready ProductService layer
 │   └── types/                  # Strict TypeScript data models
 ├── next.config.mjs
+├── src/middleware.ts          # Admin route and API session enforcement
 ├── package.json
 ├── postcss.config.mjs
 ├── tailwind.config.ts
@@ -109,6 +115,33 @@ To connect Supabase in the next phase:
 ---
 
 ## 🏃 Running the Application
+
+### Admin Google OAuth
+
+The admin dashboard at `/admin` is protected by server-validated Google OAuth.
+Only `vipulshrivastav710@gmail.com` is allowed. The session uses an HTTP-only
+cookie; the dashboard and its intelligence API are checked on the server.
+
+Configure these environment variables in the Vercel project settings (Production
+and Preview only if those environments should allow admin sign-in):
+
+- `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: create a Google OAuth 2.0
+  Web application client in Google Cloud. Do not commit the client secret or
+  share it in chat.
+- `NEXTAUTH_URL`: the canonical deployed origin, for example
+  `https://www.suhagelectronics.com`.
+- `NEXTAUTH_SECRET`: a randomly generated secret stored only in Vercel. Generate
+  a different value for each environment and never commit or share it.
+
+In the Google Cloud OAuth client, add this exact production Authorized redirect
+URI: `https://www.suhagelectronics.com/api/auth/callback/google`. Add the
+production domain to the OAuth consent screen's authorized domains and publish
+the app as needed for the authorized account. If the production domain changes,
+update both `NEXTAUTH_URL` and the Google redirect URI.
+
+The `.env.example` file lists variable names only; supply real values locally in
+`.env.local` or in Vercel. Admin sign-in remains unavailable until all required
+values are configured.
 
 ### Production Build:
 ```bash

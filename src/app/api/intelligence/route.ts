@@ -1,8 +1,27 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getServerSession } from 'next-auth';
 import { getPimStore } from '@/lib/intelligence/pimStore';
+import { authOptions } from '@/lib/auth';
+import { isAdminAuthConfigured, isAllowedAdminEmail } from '@/lib/adminAuth';
+
+async function isAuthorizedAdmin() {
+  if (!isAdminAuthConfigured()) {
+    return false;
+  }
+
+  const session = await getServerSession(authOptions);
+  return isAllowedAdminEmail(session?.user?.email);
+}
 
 export async function GET() {
   try {
+    if (!(await isAuthorizedAdmin())) {
+      return NextResponse.json(
+        { success: false, error: 'Unauthorized' },
+        { status: 401 }
+      );
+    }
+
     const pim = getPimStore();
     const state = pim.getState();
     return NextResponse.json({ success: true, data: state });
@@ -16,6 +35,13 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    if (!(await isAuthorizedAdmin())) {
+      return NextResponse.json(
+        { success: false, error: 'Unauthorized' },
+        { status: 401 }
+      );
+    }
+
     const body = await req.json();
     const { action, payload } = body;
     const pim = getPimStore();
