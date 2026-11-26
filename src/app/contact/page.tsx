@@ -136,12 +136,9 @@ export default function ContactPage() {
                   <Mail className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-slate-900 block">Email Address</span>
-                    <a
-                      href={`mailto:${STORE_CONFIG.email}`}
-                      className="text-slate-700 hover:text-brand-700 font-medium"
-                    >
+                    <span className="text-slate-700 font-medium">
                       {STORE_CONFIG.email}
-                    </a>
+                    </span>
                   </div>
                 </div>
 
